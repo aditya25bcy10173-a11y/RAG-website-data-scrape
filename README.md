@@ -1,168 +1,138 @@
-# 🌐 Gemini-Powered Website Intelligence & RAG Pipeline
+# Website & Document Intelligence with Gemini
+
+A Python prototype that extracts text from a website or PDF and sends the extracted content to Google Gemini through LangChain to generate a summary. The repository currently contains separate website and PDF summarization scripts; a persistent vector-store retrieval workflow is a planned extension, not yet the main implemented path.
 
 <p align="center">
-  <strong>Turn Websites into Knowledge. Ask Questions. Get Intelligent Answers.</strong>
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Google%20Gemini-LLM-4285F4?logo=google&logoColor=white" alt="Gemini">
+  <img src="https://img.shields.io/badge/LangChain-orchestration-1C3C3C?logo=chainlink&logoColor=white" alt="LangChain">
+  <img src="https://img.shields.io/badge/ChromaDB-planned-orange" alt="ChromaDB planned">
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.11+-blue?logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/LLM-Google%20Gemini-4285F4?logo=google" />
-  <img src="https://img.shields.io/badge/Framework-LangChain-green" />
-  <img src="https://img.shields.io/badge/Vector%20Database-ChromaDB-orange" />
-  <img src="https://img.shields.io/badge/Status-In%20Development-yellow" />
-</p>
+## What it does today
 
----
+- Loads a website with LangChain's `WebBaseLoader` in `page.py`.
+- Extracts page text and passes it to a Gemini chat model for summarization.
+- Loads a local PDF with `PyPDFLoader` in `main.py`.
+- Summarizes PDF pages individually.
+- Reads the Gemini API key from an environment variable.
 
-## 🚀 Overview
+## Current processing flow
 
-**Gemini-Powered Website Intelligence & RAG Pipeline** is a Python-based Generative AI project designed to extract meaningful information from websites and transform unstructured web content into knowledge that can be used by AI applications.
-
-Built using **LangChain and Google's Gemini API**, the project begins with automated website content extraction and AI-powered summarization, with a roadmap toward a complete Retrieval-Augmented Generation (RAG) system using ChromaDB.
-
-Instead of manually browsing lengthy websites, users can leverage AI to process website content and eventually ask natural-language questions to retrieve relevant information.
-
-## ✨ Key Features
-
-- 🌐 **Website Content Extraction:** Extract readable content from website URLs using LangChain's WebBaseLoader.
-- 🤖 **Gemini AI Integration:** Leverage Google's Gemini models for intelligent content understanding and summarization.
-- 🧠 **LLM-Powered Summarization:** Convert lengthy website content into clear and meaningful summaries.
-- 🔗 **LangChain Pipeline:** Connect document loaders, prompt templates, and Gemini models into a reusable processing workflow.
-- 🔐 **Secure API Configuration:** Load Gemini API credentials using environment variables and python-dotenv.
-- 📄 **Document Processing:** Work with extracted web content as LangChain documents.
-- 🗄️ **ChromaDB Integration (Planned):** Store document embeddings for semantic search and retrieval.
-- 🔍 **RAG-Based Question Answering (Planned):** Retrieve relevant website information and generate context-aware answers.
-
-## 🏛️ System Architecture
-
-### Current Website Processing Pipeline
+### Website summarization
 
 ```mermaid
 flowchart TD
-    A["🌐 Website URL"] --> B["WebBaseLoader"]
-    B --> C["BeautifulSoup HTML Parsing"]
-    C --> D["Extracted Website Content"]
-    D --> E["ChatPromptTemplate"]
-    E --> F["Google Gemini API"]
-    F --> G["AI-Generated Summary"]
-
-    style A fill:#dbeafe,stroke:#2563eb
-    style F fill:#dcfce7,stroke:#16a34a
-    style G fill:#fef3c7,stroke:#d97706
+    A[Website URL] --> B[WebBaseLoader]
+    B --> C[Extract page text]
+    C --> D[LangChain prompt template]
+    D --> E[Google Gemini chat model]
+    E --> F[Printed summary]
 ```
 
-### Planned RAG Architecture
+### PDF summarization
 
 ```mermaid
 flowchart TD
-    A["🌐 Website URL"] --> B["Website Content Extraction"]
-    B --> C["Text Cleaning & Chunking"]
-    C --> D["Gemini Embeddings"]
-    D --> E["ChromaDB Vector Database"]
-    E --> F["User Question"]
-    F --> G["Semantic Similarity Search"]
-    G --> H["Relevant Context Retrieval"]
-    H --> I["Gemini LLM"]
-    I --> J["💬 Context-Aware Answer"]
+    A[Local PDF] --> B[PyPDFLoader]
+    B --> C[Page documents]
+    C --> D[Summarize each page]
+    D --> E[Print page summaries]
 ```
 
-## 🧰 Tech Stack
-
-| Technology | Purpose |
-|---|---|
-| Python | Core programming language |
-| Google Gemini API | AI-powered summarization and answer generation |
-| LangChain | LLM orchestration and document processing |
-| WebBaseLoader | Website content extraction |
-| BeautifulSoup4 | HTML parsing |
-| LangChain Core | Prompt templates and model chains |
-| ChromaDB | Vector storage and retrieval |
-| Sentence Transformers | Alternative embedding models |
-| python-dotenv | Environment variable management |
-| PyPDF | Additional PDF document processing |
-
-## 📂 Project Structure
+## Repository structure
 
 ```text
-RAG-website-data-scrape/
-│
-├── 📁 .venv/                  # Python virtual environment
-│
-├── 🔐 .env                    # Gemini API credentials
-├── 🚫 .gitignore              # Excluded files and secrets
-│
-├── 📜 page.py                 # Website extraction and summarization
-├── 🤖 main.py                 # Main application entry point
-│
-├── 📦 requirements.txt        # Project dependencies
-├── 📘 README.md               # Project documentation
-│
-└── 📁 chroma_db/              # Planned vector database storage
+.
+├── main.py          # PDF loading and page-by-page summarization
+├── page.py          # Website extraction and summarization
+├── requirements.txt # Python dependencies
+└── README.md
 ```
 
-## ⚙️ Installation & Setup
+## Setup
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/aditya25bcy10173-a11y/RAG-website-data-scrape.git
-```
-
-```bash
 cd RAG-website-data-scrape
 ```
 
-### 2. Create a Virtual Environment
+### 2. Create and activate a virtual environment
 
-Using Python:
-
-```bash
-python -m venv .venv
-```
-
-Activate it on Windows PowerShell:
-
+**Windows PowerShell**
 ```powershell
+py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 3. Install Dependencies
-
-Using uv:
-
+**macOS / Linux**
 ```bash
-uv pip install -r requirements.txt
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
-Alternatively:
+### 3. Install dependencies
 
 ```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 4. Configure Gemini API Key
+### 4. Configure Gemini
 
-Generate your API key through [Google AI Studio](https://aistudio.google.com/apikey).
-
-Create a `.env` file in the root directory:
+Create a `.env` file in the project root:
 
 ```env
-GEMINI_API_KEY=your_gemini_api_key_here
-USER_AGENT=MyRAGApplication/1.0
+GEMINI_API_KEY=your_gemini_api_key
+USER_AGENT=WebsiteIntelligenceDemo/1.0
 ```
 
-**Security Note:** Never commit your `.env` file or expose your API key in public repositories.
+Get an API key from [Google AI Studio](https://aistudio.google.com/apikey). Never commit the `.env` file or share your key in screenshots, logs, or issue reports.
 
-### 5. Run the Application
+## Run the scripts
 
-Run the website extraction script:
+### Summarize the configured website
 
 ```bash
 python page.py
 ```
 
-The application will:
+The URL is currently configured inside `page.py`. Edit the `url` variable to choose another website.
 
-1. Load the configured website URL.
-2. Extract its readable content.
-3. Prepare the extracted text using LangChain
+### Summarize a PDF
+
+Place the PDF at the path expected by `main.py` (`document_loaders/GRU.pdf`), or update the loader path in the script, then run:
+
+```bash
+python main.py
+```
+
+The PDF script prints the number of pages and generates a summary for each page.
+
+## Planned RAG extension
+
+The dependency list includes ChromaDB and sentence-transformers, but the current two entry-point scripts do not yet implement a complete persistent retrieval-augmented generation loop. A future implementation could add:
+
+```mermaid
+flowchart TD
+    A[Source documents] --> B[Chunking]
+    B --> C[Embedding model]
+    C --> D[(ChromaDB)]
+    E[User question] --> F[Query embedding]
+    F --> D
+    D --> G[Relevant chunks]
+    G --> H[Gemini answer with context]
+```
+
+## Notes and limitations
+
+- Website extraction depends on the target site's HTML structure, access rules, and network availability.
+- Large pages may exceed a model's context window; chunking and token budgeting are needed for robust handling.
+- Model names and provider SDKs can change; verify the configured Gemini model is available to your API account.
+- Summaries can omit details or misinterpret source text. Verify important claims against the original source.
+
+## License
+
+No license file was identified during this README refresh.
